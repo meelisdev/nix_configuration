@@ -13,6 +13,7 @@
       ./nvidia.nix
       ./packages.nix
       ./audio.nix
+#     ./hyprland.nix
     ];
 
   # Use the systemd-boot EFI boot loader.
