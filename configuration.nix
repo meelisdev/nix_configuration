@@ -13,6 +13,7 @@
       ./nvidia.nix
       ./packages.nix
       ./audio.nix
+      ./nixvim.nix
 #     ./hyprland.nix
     ];
 

@@ -90,6 +90,7 @@
     polybar
     gh
     freerdp
+    ripgrep
   ];
 
 }
