@@ -19,9 +19,13 @@
    # wayland.enable = true;
     #};
   
+
   services.displayManager.sddm = {
-  enable = true;
-  wayland.enable = true;
+    enable = true;
+    wayland.enable = true;
+    theme = "catppuccin-mocha-mauve";
+
+
   };
  
   services.power-profiles-daemon.enable = false;
@@ -37,7 +41,7 @@
     # cursorTheme.name = "Adwaita";
  #    extraConfig = ''
  #      background=/etc/nixos/ign_unsplash5.png
-    # '';
+   # '';
  # };
 
 
@@ -69,6 +73,15 @@
   services.gnome.gnome-keyring.enable = true;
 
   environment.systemPackages = with pkgs; [
+  (catppuccin-sddm.override {
+      flavor = "mocha";
+      accent = "mauve";
+      font = "Noto Sans";
+      fontSize = "9";
+      background = "${./backgrounds/clearing.png}";
+      loginBackground = true;
+    })
+
     neovim
     wget
     htop
@@ -91,6 +104,9 @@
     gh
     freerdp
     ripgrep
+    inkscape
+    mpv
+    busybox
   ];
 
 }

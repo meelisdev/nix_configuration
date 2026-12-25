@@ -9,7 +9,12 @@ programs.nixvim = {
 	enable = true;
 	vimAlias = true;
 	viAlias = true;
-	colorschemes.everforest.enable = true;
+	colorschemes.catppuccin = {
+	  enable = true;
+	  settings = {
+	    flavour = "mocha";
+	    };
+	  };
 	defaultEditor = true;
 	opts = {
 	  number = true;
@@ -18,6 +23,7 @@ programs.nixvim = {
 	plugins = {
 		telescope.enable = true;
 		lsp.enable = true;
+		vimwiki.enable = true;
 	};
 
 	lsp.servers = {
