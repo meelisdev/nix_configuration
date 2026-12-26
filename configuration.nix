@@ -14,6 +14,7 @@
       ./packages.nix
       ./audio.nix
       ./nixvim.nix
+      ./dux.nix
 #     ./hyprland.nix
     ];
 

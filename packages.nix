@@ -30,7 +30,7 @@
  
   services.power-profiles-daemon.enable = false;
 
-  services.desktopManager.plasma6.enable = true;
+#  services.desktopManager.plasma6.enable = true;
 
   #services.displayManager.defaultSession = "plasma";
  # greeters.slick.enable = false;   # turn off Cinnamon's greeter
@@ -107,6 +107,7 @@
     inkscape
     mpv
     busybox
+    fuzzel
   ];
 
 }
