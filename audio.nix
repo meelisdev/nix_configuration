@@ -1,17 +1,16 @@
 { pkgs, ... }:
 {
-  # Make sure PipeWire isn't also trying to run
-  services.pipewire.enable = false;
+ security.rtkit.enable = true;  # lets PipeWire get realtime priority
 
-  # On NixOS 25.11+ (older releases: hardware.pulseaudio.enable)
-  services.pulseaudio = {
-    enable = true;
-    package = pkgs.pulseaudioFull;  # needed for Bluetooth codecs (A2DP etc.)
-    support32Bit = true;            # for Steam/Wine and other 32-bit apps
-    extraConfig = ''
-      load-module module-switch-on-connect
-    '';
-  };
+services.pipewire = {
+  enable = true;
+  alsa.enable = true;
+  alsa.support32Bit = true;  # for 32-bit apps, e.g. some games
+  pulse.enable = true;       # PulseAudio compatibility
+  # jack.enable = true;      # only if you need JACK apps
+};
 
-  security.rtkit.enable = true;     # realtime scheduling, helps avoid crackling
+services.pulseaudio.enable = false;
 }
+
+ # Make sure PipeWire isn't also trying to run

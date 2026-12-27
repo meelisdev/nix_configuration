@@ -4,6 +4,8 @@
 
   programs.firefox.enable = true;
   
+  programs.xwayland.enable = true;
+
 #  programs.dwl.enable = true;
 
 #  nixpkgs.overlays = [
@@ -28,8 +30,6 @@
 
   };
  
-  services.power-profiles-daemon.enable = false;
-
 #  services.desktopManager.plasma6.enable = true;
 
   #services.displayManager.defaultSession = "plasma";
@@ -78,7 +78,7 @@
       accent = "mauve";
       font = "Noto Sans";
       fontSize = "9";
-      background = "${./backgrounds/clearing.png}";
+ #     background = "${./backgrounds/clearing.png}";
       loginBackground = true;
     })
 
@@ -108,6 +108,12 @@
     mpv
     busybox
     fuzzel
+    grim
+    slurp
+    satty
+    wl-clipboard
+    kdePackages.dolphin
+    xwayland-satellite
   ];
 
 }
