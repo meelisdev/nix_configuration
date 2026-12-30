@@ -13,18 +13,23 @@
       ./nvidia.nix
       ./packages.nix
       ./audio.nix
-      ./nixvim.nix
-      ./dux.nix
-#     ./hyprland.nix
+      ./displaymanager.nix
     ];
 
-  # Use the systemd-boot EFI boot loader.
   boot.loader.systemd-boot.enable = false;
+    
     boot.loader.grub = {
       enable = true;
       device = "nodev";
       efiSupport = true;
+
+        theme = pkgs.catppuccin-grub.override {
+	  flavor = "mocha";
+
+	  };
+
       };
+
 
   boot.loader.efi.canTouchEfiVariables = true;
 
@@ -83,15 +88,6 @@
      enable = true;
      enableSSHSupport = true;
    };
-
-  # Enable the OpenSSH daemon.
-  # services.openssh.enable = true;
-
-  # Open ports in the firewall.
-  # networking.firewall.allowedTCPPorts = [ ... ];
-  # networking.firewall.allowedUDPPorts = [ ... ];
-  # Or disable the firewall altogether.
-  # networking.firewall.enable = false;
 
   system.stateVersion = "26.11"; 
 }
