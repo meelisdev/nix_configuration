@@ -16,6 +16,16 @@
       ./displaymanager.nix
     ];
 
+  
+  boot.kernelParams = [
+    "quiet"
+    "udev.log_level=3"
+    "systemd.show_status=false"
+    "rd.systemd.show_status=false"
+  ];
+  boot.consoleLogLevel = 0;
+
+
   boot.loader.systemd-boot.enable = false;
     
     boot.loader.grub = {
@@ -23,13 +33,20 @@
       device = "nodev";
       efiSupport = true;
 
-        theme = pkgs.catppuccin-grub.override {
-	  flavor = "mocha";
+      theme = "${pkgs.minimal-grub-theme}";
+      gfxmodeEfi = "1920x1080";
+      gfxmodeBios = "1920x1080";
 
-	  };
+      splashImage = null;
+
 
       };
 
+
+  
+  boot.plymouth = {
+    enable = true;
+    };
 
   boot.loader.efi.canTouchEfiVariables = true;
 
